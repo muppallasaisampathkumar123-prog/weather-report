@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky__glow"></div>
+  </div>
+
+  <main class="wrap">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse" aria-hidden="true"></span>
+        <h1 class="brand__title">Live Weather</h1>
+      </div>
+      <span id="modeBadge" class="mode-badge" hidden>Demo Mode</span>
+    </header>
+
+    <section class="panel locate">
+      <form id="searchForm" class="locate__form" autocomplete="off">
+        <label for="placeInput" class="sr-only">Search for a place</label>
+        <input id="placeInput" class="locate__input" type="text" placeholder="Search a city or region…">
+        <button type="submit" class="btn btn--primary">Go</button>
+      </form>
+      <button id="useLocationBtn" type="button" class="btn btn--outline">
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.6"></circle>
+          <path d="M12 2v3.4M12 18.6V22M2 12h3.4M18.6 12H22"></path>
+        </svg>
+        Use My Location
+      </button>
+      <p id="locateStatus" class="locate__status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="currentPanel" class="panel current" hidden>
+      <p class="place__label">Showing conditions for</p>
+      <h2 id="placeName" class="place__name">—</h2>
+
+      <div class="current__main">
+        <div class="glyph" id="weatherGlyph" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="glyph__svg">
+            <circle id="glyphSun" cx="50" cy="46" r="20" class="glyph__sun"></circle>
+            <g id="glyphRays" class="glyph__rays">
+              <line x1="50" y1="8" x2="50" y2="18"></line>
+              <line x1="50" y1="74" x2="50" y2="84"></line>
+              <line x1="12" y1="46" x2="22" y2="46"></line>
+              <line x1="78" y1="46" x2="88" y2="46"></line>
+              <line x1="21" y1="17" x2="28" y2="24"></line>
+              <line x1="72" y1="68" x2="79" y2="75"></line>
+              <line x1="79" y1="17" x2="72" y2="24"></line>
+              <line x1="28" y1="68" x2="21" y2="75"></line>
+            </g>
+            <g id="glyphCloud" class="glyph__cloud" hidden>
+              <ellipse cx="42" cy="52" rx="20" ry="14"></ellipse>
+              <ellipse cx="60" cy="46" rx="16" ry="12"></ellipse>
+              <ellipse cx="50" cy="58" rx="24" ry="12"></ellipse>
+            </g>
+            <g id="glyphDrops" class="glyph__drops" hidden>
+              <line x1="38" y1="72" x2="34" y2="86"></line>
+              <line x1="50" y1="72" x2="46" y2="86"></line>
+              <line x1="62" y1="72" x2="58" y2="86"></line>
+            </g>
+          </svg>
+        </div>
+
+        <div class="temp">
+          <span id="tempNow" class="temp__value">—</span>
+          <span id="conditionText" class="temp__condition">—</span>
+        </div>
+      </div>
+
+      <dl class="stat-grid">
+        <div class="stat">
+          <dt>Humidity</dt>
+          <dd id="statHumidity">—</dd>
+        </div>
+        <div class="stat">
+          <dt>Rain probability</dt>
+          <dd id="statRainProb">—</dd>
+        </div>
+        <div class="stat">
+          <dt>Wind speed</dt>
+          <dd id="statWind">—</dd>
+        </div>
+      </dl>
+
+      <p id="rainAlert" class="rain-alert" hidden></p>
+
+      <div class="forecast">
+        <p class="forecast__label">Short-term forecast</p>
+        <div id="forecastStrip" class="forecast__strip"></div>
+      </div>
+
+      <p id="dataUpdated" class="data-updated"></p>
+    </section>
+
+    <p id="weatherError" class="weather-error" hidden></p>
+
+  </main>
+
+  <footer class="footer">
+    <p>Live data via a weather API where available; falls back to a clearly labeled demo mode when no API key is configured.</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
